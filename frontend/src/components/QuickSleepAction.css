@@ -1,0 +1,118 @@
+/* QuickSleepAction.css - Floating Action Button for sleep tracking */
+
+/* QuickSleepAction.css - Large inline Start/Stop button */
+
+.sleep-action-button {
+  width: 100%;
+  min-height: 72px;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  background: #22c55e;
+  border: 2px solid #22c55e;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+.sleep-action-button:hover:not(:disabled) {
+  background: #16a34a;
+  border-color: #16a34a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.5);
+}
+
+.sleep-action-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+}
+
+.sleep-action-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Active (stop) state */
+.sleep-action-button--active {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  box-shadow: 0 4px 12px rgba(242, 107, 107, 0.3);
+}
+
+.sleep-action-button--active:hover:not(:disabled) {
+  background: #f97171;
+  border-color: #f97171;
+  box-shadow: 0 6px 16px rgba(242, 107, 107, 0.4);
+}
+
+/* Icon */
+.sleep-action-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+/* Text */
+.sleep-action-text {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .sleep-action-button {
+    min-height: 64px;
+    padding: var(--spacing-md) var(--spacing-lg);
+  }
+  
+  .sleep-action-icon {
+    font-size: 1.25rem;
+  }
+  
+  .sleep-action-text {
+    font-size: 1rem;
+  }
+}
+
+.fab-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.fab-label {
+  position: absolute;
+  right: calc(100% + var(--space-md));
+  white-space: nowrap;
+  background-color: var(--color-bg-elevated);
+  color: var(--color-text-primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.fab:hover .fab-label {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .fab {
+    bottom: calc(var(--space-lg) + env(safe-area-inset-bottom));
+    right: var(--space-md);
+  }
+  
+  .fab-label {
+    display: none; /* Hide label on mobile to save space */
+  }
+}

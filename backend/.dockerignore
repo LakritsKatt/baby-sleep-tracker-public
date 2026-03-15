@@ -1,0 +1,26 @@
+# Dockerignore for backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.env
+.env.local
+.git/
+.gitignore
+.vscode/
+*.md
+tests/
+.mypy_cache/
+.ruff_cache/

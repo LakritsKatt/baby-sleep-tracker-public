@@ -1,0 +1,57 @@
+/* QuickLogPanel.css - Quick logging interface */
+
+.quick-log-section {
+  margin-top: var(--spacing-lg);
+}
+
+.quick-log-section:first-child {
+  margin-top: 0;
+}
+
+.quick-log-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.quick-log-textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--spacing-md);
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  resize: vertical;
+  transition: all 0.2s ease;
+  line-height: 1.5;
+  box-shadow: var(--shadow-sm);
+}
+
+.quick-log-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+  background-color: var(--surface-hover);
+}
+
+.quick-log-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--bg-secondary);
+}
+
+.quick-log-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .quick-log-section {
+    margin-top: var(--spacing-md);
+  }
+}

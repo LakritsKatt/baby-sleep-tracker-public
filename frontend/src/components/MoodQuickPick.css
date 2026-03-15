@@ -1,0 +1,83 @@
+/* MoodQuickPick.css - Mood emoji selector */
+
+.mood-picker {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.mood-button {
+  min-width: 56px;
+  min-height: 56px;
+  padding: var(--spacing-sm);
+  font-size: 2rem;
+  background: var(--surface-bg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mood-button:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  transform: scale(1.05);
+}
+
+.mood-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.mood-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Selected state */
+.mood-button--selected {
+  border-color: var(--color-accent);
+  background: var(--surface-hover);
+  box-shadow: 0 0 0 3px rgba(107, 138, 253, 0.2);
+}
+
+.mood-button--selected:hover:not(:disabled) {
+  border-color: var(--color-accent-hover);
+}
+
+/* Size variants */
+.mood-button--sm {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.5rem;
+  padding: var(--spacing-xs);
+}
+
+.mood-button--md {
+  min-width: 56px;
+  min-height: 56px;
+  font-size: 2rem;
+  padding: var(--spacing-sm);
+}
+
+.mood-button--lg {
+  min-width: 72px;
+  min-height: 72px;
+  font-size: 2.5rem;
+  padding: var(--spacing-md);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .mood-picker {
+    gap: var(--spacing-xs);
+  }
+  
+  .mood-button {
+    min-width: 52px;
+    min-height: 52px;
+  }
+}

@@ -1,0 +1,71 @@
+/* ChildSwitcher.css - Chip-based child selector */
+
+.child-switcher {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.child-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chip button */
+.chip {
+  flex-shrink: 0;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+}
+
+.chip:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+/* Active chip */
+.chip--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+  font-weight: 600;
+}
+
+.chip--active:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .child-switcher {
+    padding: var(--spacing-sm) 0;
+    gap: var(--spacing-xs);
+  }
+  
+  .chip {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.875rem;
+  }
+}

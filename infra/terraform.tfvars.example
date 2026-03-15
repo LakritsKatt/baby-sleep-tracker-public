@@ -1,0 +1,26 @@
+# Example Terraform Variables
+# Copy this file to terraform.tfvars and fill in your values
+# Never commit terraform.tfvars to version control!
+
+# Required: Your GCP project ID
+project_id = "your-gcp-project-id"
+
+# Optional: Region (default: europe-west2)
+region = "europe-west2"
+
+# Optional: SQL instance tier (default: db-f1-micro)
+# See: https://cloud.google.com/sql/pricing
+sql_tier = "db-f1-micro"
+
+# Optional: Database name (default: appdb)
+db_name = "appdb"
+
+# Required: Container image URLs (set by deploy.sh)
+api_image      = "europe-west2-docker.pkg.dev/your-project/bst/api:latest"
+frontend_image = "europe-west2-docker.pkg.dev/your-project/bst/web:latest"
+
+# Required: CORS origins for production
+cors_origins = ["https://your-domain.com"]
+
+# Optional: Application timezone (default: UTC)
+timezone = "Europe/London"

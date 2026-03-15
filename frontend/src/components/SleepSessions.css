@@ -1,0 +1,190 @@
+/* SleepSessions.css - Session list with cards */
+
+.sessions-section {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+.sessions-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-lg);
+}
+
+.sessions-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.sessions-window-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.sessions-ongoing-badge {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sessions-ongoing-badge::before {
+  content: "•";
+  font-size: 1.2em;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* List container */
+.sessions-list {
+  margin-top: var(--spacing-lg);
+  display: grid;
+  gap: var(--spacing-md);
+  list-style: none;
+  padding: 0;
+}
+
+.sessions-list-item {
+  list-style: none;
+}
+
+/* Session card */
+.session-card {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--surface-bg);
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  word-wrap: break-word;
+}
+
+.session-card:hover {
+  border-color: var(--color-accent-primary);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card header with kind and time range */
+.session-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-sm);
+}
+
+.session-card-header .session-kind {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.session-card-header .session-time {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.session-card-header .session-ongoing {
+  color: var(--color-accent);
+}
+
+/* Card details row */
+.session-card-details {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.session-card-details > span:not(:last-child)::after {
+  content: "•";
+  margin-left: var(--spacing-sm);
+  color: var(--text-muted);
+}
+
+.session-duration {
+  font-weight: 500;
+}
+
+.session-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.session-note {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* Loading state */
+.sessions-loading {
+  color: var(--text-secondary);
+  padding: var(--spacing-2xl);
+  text-align: center;
+}
+
+/* Error state */
+.sessions-error {
+  color: var(--color-error);
+  padding: var(--spacing-lg);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  line-height: 1.6;
+}
+
+/* Empty state */
+.sessions-empty {
+  padding: var(--spacing-2xl);
+  text-align: center;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Mobile optimizations */
+@media (max-width: 640px) {
+  .sessions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .session-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .session-card-header {
+    font-size: 0.875rem;
+  }
+  
+  .session-card-details {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .session-card-details > span::after {
+    display: none;
+  }
+  
+  .sessions-section {
+    margin-top: var(--spacing-lg);
+  }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="canvas" width="32" height="32"></canvas>
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#667eea';
+ctx.fillRect(0, 0, 32, 32);
+ctx.font = '24px Arial';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('💤', 16, 16);
+const link = document.createElement('a');
+link.download = 'favicon.png';
+link.href = canvas.toDataURL();
+document.body.appendChild(link);
+console.log('Download link created');
+</script>
+</body>
+</html>
